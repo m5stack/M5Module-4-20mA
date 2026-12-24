@@ -6,8 +6,8 @@
 
 #include "MODULE_4_20MA.h"
 
-void MODULE_4_20MA::writeBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
-                               uint8_t length) {
+void MODULE_4_20MA::writeBytes(uint8_t addr, uint8_t reg, uint8_t *buffer, uint8_t length)
+{
     _wire->beginTransmission(addr);
     _wire->write(reg);
     for (int i = 0; i < length; i++) {
@@ -16,8 +16,8 @@ void MODULE_4_20MA::writeBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
     _wire->endTransmission();
 }
 
-bool MODULE_4_20MA::begin(TwoWire *wire, uint8_t addr, uint8_t sda, uint8_t scl,
-                          uint32_t speed) {
+bool MODULE_4_20MA::begin(TwoWire *wire, uint8_t addr, uint8_t sda, uint8_t scl, uint32_t speed)
+{
     _wire  = wire;
     _addr  = addr;
     _sda   = sda;
@@ -34,8 +34,8 @@ bool MODULE_4_20MA::begin(TwoWire *wire, uint8_t addr, uint8_t sda, uint8_t scl,
     }
 }
 
-void MODULE_4_20MA::readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
-                              uint8_t length) {
+void MODULE_4_20MA::readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer, uint8_t length)
+{
     uint8_t index = 0;
     _wire->beginTransmission(addr);
     _wire->write(reg);
@@ -46,7 +46,8 @@ void MODULE_4_20MA::readBytes(uint8_t addr, uint8_t reg, uint8_t *buffer,
     }
 }
 
-uint16_t MODULE_4_20MA::getADC12BitsValue(uint8_t channel) {
+uint16_t MODULE_4_20MA::getADC12BitsValue(uint8_t channel)
+{
     uint8_t data[4];
     if (channel > 3) return 0;
     uint8_t reg = channel * 2 + MODULE_4_20MA_ADC_12BIT_REG;
@@ -55,7 +56,8 @@ uint16_t MODULE_4_20MA::getADC12BitsValue(uint8_t channel) {
     return value;
 }
 
-uint16_t MODULE_4_20MA::getCurrentValue(uint8_t channel) {
+uint16_t MODULE_4_20MA::getCurrentValue(uint8_t channel)
+{
     uint8_t data[4];
     if (channel > 3) return 0;
     uint8_t reg = channel * 2 + MODULE_4_20MA_CURRENT_REG;
@@ -64,7 +66,8 @@ uint16_t MODULE_4_20MA::getCurrentValue(uint8_t channel) {
     return value;
 }
 
-void MODULE_4_20MA::setCalCurrent(uint8_t channel, uint16_t value) {
+void MODULE_4_20MA::setCalCurrent(uint8_t channel, uint16_t value)
+{
     uint8_t data[4];
     uint8_t reg = MODULE_4_20MA_CAL_REG + channel * 2;
 
@@ -74,7 +77,8 @@ void MODULE_4_20MA::setCalCurrent(uint8_t channel, uint16_t value) {
     delay(500);
 }
 
-uint8_t MODULE_4_20MA::setI2CAddress(uint8_t addr) {
+uint8_t MODULE_4_20MA::setI2CAddress(uint8_t addr)
+{
     _wire->beginTransmission(_addr);
     _wire->write(I2C_ADDRESS_REG);
     _wire->write(addr);
@@ -83,7 +87,8 @@ uint8_t MODULE_4_20MA::setI2CAddress(uint8_t addr) {
     return _addr;
 }
 
-uint8_t MODULE_4_20MA::getI2CAddress(void) {
+uint8_t MODULE_4_20MA::getI2CAddress(void)
+{
     _wire->beginTransmission(_addr);
     _wire->write(I2C_ADDRESS_REG);
     _wire->endTransmission();
@@ -95,7 +100,8 @@ uint8_t MODULE_4_20MA::getI2CAddress(void) {
     return RegValue;
 }
 
-uint8_t MODULE_4_20MA::getFirmwareVersion(void) {
+uint8_t MODULE_4_20MA::getFirmwareVersion(void)
+{
     _wire->beginTransmission(_addr);
     _wire->write(FIRMWARE_VERSION_REG);
     _wire->endTransmission();

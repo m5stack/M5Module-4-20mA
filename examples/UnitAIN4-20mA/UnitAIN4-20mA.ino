@@ -20,7 +20,8 @@ M5GFX display;
 M5Canvas canvas(&display);
 MODULE_4_20MA meter;
 
-void show_current_value(void) {
+void show_current_value(void)
+{
     canvas.clear(BLACK);
     canvas.setCursor(80, 0);
     canvas.setTextSize(2);
@@ -35,7 +36,8 @@ void show_current_value(void) {
     canvas.pushSprite(0, 0);
 }
 
-void setup() {
+void setup()
+{
     M5.begin(true, false, true);
     M5.Power.begin();
     display.begin();
@@ -50,6 +52,7 @@ void setup() {
     }
 }
 
-void loop() {
+void loop()
+{
     show_current_value();
 }
